@@ -1,6 +1,16 @@
 // Fetch client for /api/v1. Errors carry the stable `code` of docs/api.md; the UI translates the code and never
 // shows the server's `message`. A 401 on an authenticated call clears the session and sends the user to login.
-import { LoginResponse, type ApiError, type Driver, type LoginRequest, type Order } from '@faro/contracts';
+import {
+  LoginResponse,
+  TrackingView,
+  type ApiError,
+  type Candidate,
+  type CreateOrder,
+  type Driver,
+  type LoginRequest,
+  type Order,
+  type OrderDetail,
+} from '@faro/contracts';
 import { API_BASE } from './config';
 import { clearSession, readSession } from './session';
 
@@ -94,7 +104,28 @@ export const api = {
   /** POST /orders/{id}/auto-assign → 202 { status: "searching" }; the result arrives by socket. */
   autoAssign: (orderId: number, locale: string) =>
     apiFetch<{ status: 'searching' }>(`/orders/${orderId}/auto-assign`, { method: 'POST', locale }),
-  /** Kept for T10 (order detail, manual assignment). */
   assign: (orderId: number, driverId: number, locale: string) =>
     apiFetch<Order>(`/orders/${orderId}/assign`, { method: 'POST', body: { driverId }, locale }),
+  /** POST /orders → 201 Order + trackingUrl: the only time the link is returned (only its hash is stored). */
+  createOrder: (body: CreateOrder, locale: string) =>
+    apiFetch<Order & { trackingUrl: string }>('/orders', { method: 'POST', body, locale }),
+  orderDetail: (orderId: number, locale: string, signal?: AbortSignal) =>
+    apiFetch<OrderDetail>(`/orders/${orderId}`, { locale, signal }),
+  candidates: (orderId: number, locale: string, signal?: AbortSignal) =>
+    apiFetch<Candidate[]>(`/orders/${orderId}/candidates`, { locale, signal }),
+  unassign: (orderId: number, locale: string) => apiFetch<Order>(`/orders/${orderId}/unassign`, { method: 'POST', body: {}, locale }),
+  cancel: (orderId: number, reason: string, locale: string) =>
+    apiFetch<Order>(`/orders/${orderId}/cancel`, { method: 'POST', body: { reason }, locale }),
+  fail: (orderId: number, reason: string, locale: string) =>
+    apiFetch<Order>(`/orders/${orderId}/fail`, { method: 'POST', body: { reason }, locale }),
+  /** New link; the previous one stops working at once. */
+  regenerateLink: (orderId: number, locale: string) =>
+    apiFetch<{ trackingUrl: string }>(`/orders/${orderId}/tracking-link`, { method: 'POST', body: {}, locale }),
+  /** Public tracking page: no session. Unknown, malformed and expired tokens all answer `tracking_not_found`. */
+  tracking: async (token: string, locale: string, signal?: AbortSignal) => {
+    const raw = await apiFetch<unknown>(`/tracking/${encodeURIComponent(token)}`, { locale, auth: false, signal });
+    const parsed = TrackingView.safeParse(raw);
+    if (!parsed.success) throw new ApiFailure(200, 'unexpected_response');
+    return parsed.data;
+  },
 };

@@ -132,6 +132,10 @@ sequenceDiagram
 
 **Does not guarantee:** that only the recipient opens the link. Whoever has it sees the code and the position while
 the order is on its way (D-21). That is the limit of a link without an account, and it is written in the README.
+- **ETA refresh:** the API computes the ETA when the order is read and has no event per position, so the order detail
+  reloads every 30 s while the parcel is on its way and the tracking page asks `state:sync` every 30 s; the marker
+  itself moves with every `driver:moved`. The page decides what to draw from the status as well, so a position or a
+  code that arrived in a final state is still not shown.
 
 ## 8. Simulator — RQ-8, RQ-9
 
