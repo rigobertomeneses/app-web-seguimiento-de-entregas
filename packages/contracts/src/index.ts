@@ -207,6 +207,9 @@ export interface ClientToServerEvents {
   'order:unwatch': (p: { orderId: number }, ack: (a: Ack) => void) => void;
 }
 
+export const SyncRequest = z.object({}).optional();
+export const OrderWatchRequest = z.object({ orderId: z.number().int().positive() });
+
 export const rooms = {
   dispatch: 'dispatch',
   driver: (id: number) => `driver:${id}`,

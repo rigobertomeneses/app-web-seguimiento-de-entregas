@@ -5,8 +5,10 @@ Each flow names the requirement it covers (RQ-n), who acts, and what is stored a
 
 ## 1. Log in and connect
 
-1. Panel or app: `POST /auth/login` → `{ accessToken, expiresAt, user }`. The app keeps the token in AsyncStorage;
-   the panel in an `httpOnly` cookie set by its own server route.
+1. Panel or app: `POST /auth/login` → `{ accessToken, expiresAt, user }`. The app keeps the token in the device's
+   secure storage (`expo-secure-store`); the panel in `sessionStorage`, gone when the tab closes. The panel needs the
+   token in JavaScript for the socket handshake, so an XSS could read it: the panel renders no HTML that comes from
+   users, and the token lives 60 minutes.
 2. The client opens Socket.IO with `auth: { token }`. The server checks the JWT, joins `dispatch` or `driver:{id}`,
    and the client calls `state:sync`.
 3. Wrong password or unknown email: 401 `invalid_credentials`, same message for both. Expired token on any call or on

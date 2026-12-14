@@ -73,15 +73,16 @@ State changes are the only way to change `status`; there is no `PATCH` on it. Wh
 | Handshake | `io(url, { auth: { token } })` with the access token (panel, app) or `{ auth: { trackingToken } }` (public page). Invalid: `connect_error` with `message: "unauthenticated"` or `"tracking_not_found"` |
 | Rooms | Joined by the server from the identity, never by the client: `dispatch` (admin, dispatcher), `driver:{id}` (that driver), `order:{id}` (tracking clients of that order). A dispatcher opening a detail emits `order:watch` / `order:unwatch` |
 | Reconnection | A reconnected socket has a new id and none of its rooms; the server joins them again on every connection, and **events sent while disconnected are lost**. So every client calls `state:sync` on each `connect` and replaces its state with the answer ([ADR 0007](decisions/0007-lossless-reconnection-with-sequence-numbers.md)) |
-| Acks | Client → server events use an acknowledgement callback: `{ ok: true, ... }` or `{ ok: false, code }` with a code of the table above |
+| Acks | Client → server events use an acknowledgement callback: `{ ok: true, ... }` or `{ ok: false, code }` with a code of the table above. Every handler answers, also on failure |
+| Sign of life | A driver's `state:sync` updates `lastSeenAt`; an on-shift driver marked offline comes back as `available` or `busy` without waiting for a position |
 
 ### Client → server
 
 | Event | Who | Payload | Ack |
 |---|---|---|---|
 | `state:sync` | any | `{}` | Dispatcher: `{ ok, drivers: Driver[], orders: Order[] }` (active orders). Driver: `{ ok, driver, orders, lastSeq }`. Tracking: `{ ok, tracking: TrackingView }` |
-| `driver:positions` | driver | `{ positions: Position[] }`, 1 to 500, ascending `seq` | `{ ok, accepted, duplicates, lastSeq }` |
-| `order:watch` / `order:unwatch` | dispatcher | `{ orderId }` | `{ ok }` |
+| `driver:positions` | driver | `{ positions: Position[] }`, 1 to 500 | `{ ok, accepted, duplicates, lastSeq }`. `lastSeq` is the highest `seq` of **that batch**: everything up to it is stored, so the app removes it from its outbox. `duplicates` counts positions already stored, including a `seq` repeated inside the batch |
+| `order:watch` / `order:unwatch` | dispatcher | `{ orderId }` | `{ ok }`; `not_found` if the order does not exist |
 
 ### Server → client
 
