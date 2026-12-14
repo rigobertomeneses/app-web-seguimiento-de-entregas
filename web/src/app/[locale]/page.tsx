@@ -1,11 +1,8 @@
-import { useTranslations } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
+import { DispatchScreen } from '@/features/dispatch/DispatchScreen';
 
-export default function Home() {
-  const t = useTranslations('app');
-  return (
-    <main>
-      <h1>{t('name')}</h1>
-      <p>{t('tagline')}</p>
-    </main>
-  );
+export default async function DispatchPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <DispatchScreen />;
 }
