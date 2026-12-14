@@ -1,0 +1,37 @@
+{
+  "name": "api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "start": "tsx --env-file=.env src/server.ts",
+    "migrate": "tsx --env-file=.env src/db/migrate.ts",
+    "db:generate": "drizzle-kit generate",
+    "seed": "tsx --env-file=.env seed/seed.ts",
+    "simulate": "tsx --env-file=.env src/simulator/run.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "eslint src seed test",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@faro/contracts": "*",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/jwt": "^10.2.9",
+    "@fastify/rate-limit": "^11.3.0",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.9",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.42.0",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.15.6",
+    "drizzle-kit": "^0.31.11",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
+  }
+}

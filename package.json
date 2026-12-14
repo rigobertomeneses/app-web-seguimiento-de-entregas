@@ -1,0 +1,35 @@
+{
+  "name": "seguimiento-de-entregas",
+  "private": true,
+  "description": "Faro: live delivery tracking with a dispatch panel, a driver app and a public tracking page.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/contracts",
+    "api",
+    "web",
+    "mobile"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:init": "node scripts/db.mjs init",
+    "db:start": "node scripts/db.mjs start",
+    "db:stop": "node scripts/db.mjs stop",
+    "db:status": "node scripts/db.mjs status",
+    "dev:api": "npm run dev -w api",
+    "dev:web": "npm run dev -w web",
+    "dev:mobile": "npm run start -w mobile",
+    "migrate": "npm run migrate -w api",
+    "seed": "npm run seed -w api",
+    "simulate": "npm run simulate -w api",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

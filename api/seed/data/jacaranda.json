@@ -1,0 +1,446 @@
+{
+  "_notice": "Fictitious data for a portfolio demo: invented people and addresses on real streets of Buenos Aires. Coordinates from Nominatim (OpenStreetMap contributors, ODbL).",
+  "company": "Jacarandá Envíos",
+  "depot": {
+    "name": "Depósito Villa Crespo",
+    "street": "Loyola",
+    "number": "950",
+    "area": "Villa Crespo",
+    "lat": -34.592454,
+    "lng": -58.438927
+  },
+  "drivers": [
+    {
+      "key": "rep-1",
+      "name": "Diego Molina",
+      "vehicle": "moto",
+      "email": "driver1@example.com",
+      "color": "#D32F2F"
+    },
+    {
+      "key": "rep-2",
+      "name": "Carla Benítez",
+      "vehicle": "bike",
+      "email": "driver2@example.com",
+      "color": "#1976D2"
+    },
+    {
+      "key": "rep-3",
+      "name": "Nicolás Herrera",
+      "vehicle": "car",
+      "email": "driver3@example.com",
+      "color": "#388E3C"
+    },
+    {
+      "key": "rep-4",
+      "name": "Florencia Ríos",
+      "vehicle": "moto",
+      "email": "driver4@example.com",
+      "color": "#F57C00"
+    },
+    {
+      "key": "rep-5",
+      "name": "Tomás Villalba",
+      "vehicle": "bike",
+      "email": "driver5@example.com",
+      "color": "#7B1FA2"
+    },
+    {
+      "key": "rep-6",
+      "name": "Julieta Cabral",
+      "vehicle": "moto",
+      "email": "driver6@example.com",
+      "color": "#00838F"
+    },
+    {
+      "key": "rep-7",
+      "name": "Matías Ledesma",
+      "vehicle": "car",
+      "email": "driver7@example.com",
+      "color": "#5D4037"
+    },
+    {
+      "key": "rep-8",
+      "name": "Sofía Quiroga",
+      "vehicle": "bike",
+      "email": "driver8@example.com",
+      "color": "#C2185B"
+    }
+  ],
+  "addresses": [
+    {
+      "key": "dir-001",
+      "street": "Thames",
+      "number": "1450",
+      "area": "Palermo",
+      "lat": -34.588996,
+      "lng": -58.432731,
+      "recipient": "Ana Domínguez",
+      "notes": "Timbre 3B"
+    },
+    {
+      "key": "dir-002",
+      "street": "Uriarte",
+      "number": "1780",
+      "area": "Palermo",
+      "lat": -34.586177,
+      "lng": -58.430329,
+      "recipient": "Hernán Rivas"
+    },
+    {
+      "key": "dir-003",
+      "street": "Malabia",
+      "number": "1620",
+      "area": "Palermo",
+      "lat": -34.590523,
+      "lng": -58.426846,
+      "recipient": "Olga Funes"
+    },
+    {
+      "key": "dir-004",
+      "street": "Armenia",
+      "number": "1930",
+      "area": "Palermo",
+      "lat": -34.587817,
+      "lng": -58.425024,
+      "recipient": "Bruno Toledo",
+      "notes": "Dejar en portería"
+    },
+    {
+      "key": "dir-005",
+      "street": "Gurruchaga",
+      "number": "1760",
+      "area": "Palermo",
+      "lat": -34.588193,
+      "lng": -58.427624,
+      "recipient": "Inés Ibarra"
+    },
+    {
+      "key": "dir-006",
+      "street": "Serrano",
+      "number": "1470",
+      "area": "Palermo",
+      "lat": -34.589534,
+      "lng": -58.431636,
+      "recipient": "Pablo Zárate"
+    },
+    {
+      "key": "dir-007",
+      "street": "Jorge Luis Borges",
+      "number": "1940",
+      "area": "Palermo",
+      "lat": -34.586369,
+      "lng": -58.426735,
+      "recipient": "Camila Luna",
+      "notes": "Timbre 2A"
+    },
+    {
+      "key": "dir-008",
+      "street": "Fitz Roy",
+      "number": "1870",
+      "area": "Palermo",
+      "lat": -34.582849,
+      "lng": -58.435006,
+      "recipient": "Javier Arce"
+    },
+    {
+      "key": "dir-009",
+      "street": "Bonpland",
+      "number": "1630",
+      "area": "Palermo",
+      "lat": -34.583819,
+      "lng": -58.438009,
+      "recipient": "Rocío Navarro"
+    },
+    {
+      "key": "dir-010",
+      "street": "Humboldt",
+      "number": "1950",
+      "area": "Palermo",
+      "lat": -34.582848,
+      "lng": -58.433234,
+      "recipient": "Daniel Correa",
+      "notes": "Llamar al llegar al portero"
+    },
+    {
+      "key": "dir-011",
+      "street": "Gorriti",
+      "number": "4840",
+      "area": "Palermo",
+      "lat": -34.590452,
+      "lng": -58.429685,
+      "recipient": "Karina Peralta"
+    },
+    {
+      "key": "dir-012",
+      "street": "Honduras",
+      "number": "4560",
+      "area": "Palermo",
+      "lat": -34.591839,
+      "lng": -58.425631,
+      "recipient": "Sergio Escobar"
+    },
+    {
+      "key": "dir-013",
+      "street": "El Salvador",
+      "number": "4720",
+      "area": "Palermo",
+      "lat": -34.589253,
+      "lng": -58.427512,
+      "recipient": "Elena Sosa",
+      "notes": "Timbre PB C"
+    },
+    {
+      "key": "dir-014",
+      "street": "Costa Rica",
+      "number": "4930",
+      "area": "Palermo",
+      "lat": -34.586584,
+      "lng": -58.429529,
+      "recipient": "Leandro Godoy"
+    },
+    {
+      "key": "dir-015",
+      "street": "Nicaragua",
+      "number": "5110",
+      "area": "Palermo",
+      "lat": -34.584819,
+      "lng": -58.429633,
+      "recipient": "Tamara Vega"
+    },
+    {
+      "key": "dir-016",
+      "street": "Guatemala",
+      "number": "4650",
+      "area": "Palermo",
+      "lat": -34.586698,
+      "lng": -58.424124,
+      "recipient": "Federico Juárez",
+      "notes": "Casa con reja verde"
+    },
+    {
+      "key": "dir-017",
+      "street": "Paraguay",
+      "number": "4420",
+      "area": "Palermo",
+      "lat": -34.585276,
+      "lng": -58.423567,
+      "recipient": "Marina Paz"
+    },
+    {
+      "key": "dir-018",
+      "street": "Charcas",
+      "number": "4350",
+      "area": "Palermo",
+      "lat": -34.583429,
+      "lng": -58.42359,
+      "recipient": "Ulises Medina"
+    },
+    {
+      "key": "dir-019",
+      "street": "Soler",
+      "number": "4130",
+      "area": "Palermo",
+      "lat": -34.590651,
+      "lng": -58.41942,
+      "recipient": "Gabriela Bustos",
+      "notes": "Timbre 5D"
+    },
+    {
+      "key": "dir-020",
+      "street": "José Antonio Cabrera",
+      "number": "5020",
+      "area": "Palermo",
+      "lat": -34.589907,
+      "lng": -58.432486,
+      "recipient": "Nahuel Ojeda"
+    },
+    {
+      "key": "dir-021",
+      "street": "Santa Rosa",
+      "number": "5130",
+      "area": "Palermo",
+      "lat": -34.58747,
+      "lng": -58.430907,
+      "recipient": "Ana Medina"
+    },
+    {
+      "key": "dir-022",
+      "street": "Camargo",
+      "number": "640",
+      "area": "Villa Crespo",
+      "lat": -34.59954,
+      "lng": -58.441294,
+      "recipient": "Hernán Bustos",
+      "notes": "Entregar de 9 a 13 h"
+    },
+    {
+      "key": "dir-023",
+      "street": "Vera",
+      "number": "560",
+      "area": "Villa Crespo",
+      "lat": -34.598633,
+      "lng": -58.438177,
+      "recipient": "Olga Ojeda"
+    },
+    {
+      "key": "dir-024",
+      "street": "Padilla",
+      "number": "830",
+      "area": "Villa Crespo",
+      "lat": -34.598697,
+      "lng": -58.444142,
+      "recipient": "Bruno Domínguez"
+    },
+    {
+      "key": "dir-025",
+      "street": "Aguirre",
+      "number": "720",
+      "area": "Villa Crespo",
+      "lat": -34.595764,
+      "lng": -58.437584,
+      "recipient": "Inés Rivas",
+      "notes": "Timbre 3B"
+    },
+    {
+      "key": "dir-026",
+      "street": "Murillo",
+      "number": "650",
+      "area": "Villa Crespo",
+      "lat": -34.601109,
+      "lng": -58.443347,
+      "recipient": "Pablo Funes"
+    },
+    {
+      "key": "dir-027",
+      "street": "Acevedo",
+      "number": "540",
+      "area": "Villa Crespo",
+      "lat": -34.596941,
+      "lng": -58.439003,
+      "recipient": "Camila Toledo"
+    },
+    {
+      "key": "dir-028",
+      "street": "Loyola",
+      "number": "680",
+      "area": "Villa Crespo",
+      "lat": -34.594594,
+      "lng": -58.436902,
+      "recipient": "Javier Ibarra",
+      "notes": "Dejar en portería"
+    },
+    {
+      "key": "dir-029",
+      "street": "Juan Ramírez de Velasco",
+      "number": "740",
+      "area": "Villa Crespo",
+      "lat": -34.596283,
+      "lng": -58.438768,
+      "recipient": "Rocío Zárate"
+    },
+    {
+      "key": "dir-030",
+      "street": "Lavalleja",
+      "number": "930",
+      "area": "Villa Crespo",
+      "lat": -34.597789,
+      "lng": -58.42977,
+      "recipient": "Daniel Luna"
+    },
+    {
+      "key": "dir-031",
+      "street": "Castillo",
+      "number": "760",
+      "area": "Villa Crespo",
+      "lat": -34.593265,
+      "lng": -58.436474,
+      "recipient": "Karina Arce",
+      "notes": "Timbre 2A"
+    },
+    {
+      "key": "dir-032",
+      "street": "Julián Baltasar Álvarez",
+      "number": "320",
+      "area": "Villa Crespo",
+      "lat": -34.601177,
+      "lng": -58.437106,
+      "recipient": "Sergio Navarro"
+    },
+    {
+      "key": "dir-033",
+      "street": "Bulnes",
+      "number": "940",
+      "area": "Almagro",
+      "lat": -34.600521,
+      "lng": -58.417854,
+      "recipient": "Elena Correa"
+    },
+    {
+      "key": "dir-034",
+      "street": "Mario Bravo",
+      "number": "830",
+      "area": "Almagro",
+      "lat": -34.600023,
+      "lng": -58.416221,
+      "recipient": "Leandro Peralta",
+      "notes": "Llamar al llegar al portero"
+    },
+    {
+      "key": "dir-035",
+      "street": "Billinghurst",
+      "number": "720",
+      "area": "Almagro",
+      "lat": -34.601466,
+      "lng": -58.415357,
+      "recipient": "Tamara Escobar"
+    },
+    {
+      "key": "dir-036",
+      "street": "Gascón",
+      "number": "640",
+      "area": "Almagro",
+      "lat": -34.603936,
+      "lng": -58.424364,
+      "recipient": "Federico Sosa"
+    },
+    {
+      "key": "dir-037",
+      "street": "Estado de Palestina",
+      "number": "760",
+      "area": "Almagro",
+      "lat": -34.60199,
+      "lng": -58.425656,
+      "recipient": "Marina Godoy",
+      "notes": "Timbre PB C"
+    },
+    {
+      "key": "dir-038",
+      "street": "Yatay",
+      "number": "630",
+      "area": "Almagro",
+      "lat": -34.604696,
+      "lng": -58.429039,
+      "recipient": "Ulises Vega"
+    },
+    {
+      "key": "dir-039",
+      "street": "Lambaré",
+      "number": "960",
+      "area": "Almagro",
+      "lat": -34.603011,
+      "lng": -58.430373,
+      "recipient": "Gabriela Juárez"
+    },
+    {
+      "key": "dir-040",
+      "street": "Guardia Vieja",
+      "number": "3850",
+      "area": "Almagro",
+      "lat": -34.600973,
+      "lng": -58.418464,
+      "recipient": "Nahuel Paz",
+      "notes": "Casa con reja verde"
+    }
+  ]
+}
