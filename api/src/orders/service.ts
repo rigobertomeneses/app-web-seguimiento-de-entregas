@@ -12,6 +12,7 @@ import { drivers, orderEvents, orders, trackingTokens } from '../db/schema.js';
 import { distanceM } from '../domain/geo.js';
 import { toDriver } from '../domain/mappers.js';
 import { AppError } from '../http/errors.js';
+import { enqueueNotification } from '../jobs/notify.js';
 import { issueToken, trackingUrl } from '../tracking/tokens.js';
 import {
   TRACKING_TTL_AFTER_FINAL_MS, isFinal, timestampOf, transitions, type ActorType, type OrderAction, type Transition,
@@ -147,6 +148,7 @@ async function publish(ctx: Ctx, e: Effects): Promise<Order> {
   } catch {
     // The change is committed; a tracking page that missed this event gets the state on its next state:sync.
   }
+  await enqueueNotification(ctx, e.order);
   return order!;
 }
 
@@ -267,7 +269,11 @@ export async function requestAutoAssign(ctx: Ctx, orderId: number): Promise<void
   const order = await loadOrderRow(ctx.db, orderId);
   if (!order) throw new AppError('not_found');
   checkFrom(transitions.assign, order);
-  await enqueueAssignment(ctx, orderId);
+  try {
+    await enqueueAssignment(ctx, orderId);
+  } catch {
+    throw new AppError('service_unavailable');
+  }
 }
 
 /** A new link for the order; the previous one stops working. A finished order's link keeps its expiry. */

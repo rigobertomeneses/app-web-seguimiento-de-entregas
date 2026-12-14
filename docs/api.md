@@ -54,7 +54,7 @@ share: change it first, then `packages/contracts` (Zod schemas), then the code.
 | `GET` | `/orders/{id}` | dispatcher, driver (own) | `OrderDetail`: order, timeline and route |
 | `GET` | `/orders/{id}/candidates` | dispatcher | Drivers ordered by distance to the destination, each with `eligible` and `reason` |
 | `POST` | `/orders/{id}/assign` | dispatcher | `{ driverId }` → `Order`. `created → assigned` |
-| `POST` | `/orders/{id}/auto-assign` | dispatcher | 202 `{ status: "searching" }`; the `assign-order` job decides ([flows](flows.md#2-create-and-assign-an-order)) |
+| `POST` | `/orders/{id}/auto-assign` | dispatcher | 202 `{ status: "searching" }`; the `assign-order` job decides ([flows](flows.md#2-create-and-assign-an-order)). 503 `service_unavailable` if the queue does not accept the job |
 | `POST` | `/orders/{id}/unassign` | dispatcher | `assigned → created` |
 | `POST` | `/orders/{id}/tracking-link` | dispatcher | New link → `{ trackingUrl }`; the previous one stops working |
 | `POST` | `/orders/{id}/cancel` | dispatcher | `{ reason }`. From `created` or `assigned` |

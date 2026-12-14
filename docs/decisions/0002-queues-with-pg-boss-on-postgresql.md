@@ -1,6 +1,6 @@
 # 0002. Background jobs with pg-boss on PostgreSQL
 
-- Status: proposed (not implemented yet; pg-boss was only loaded in a throwaway spike, never started against a database)
+- Status: accepted (implemented with pg-boss 12.42; queues, schedule and the full job cycle measured against PostgreSQL 16 on the development machine)
 - Date: 2026-12-14
 
 ## Context
@@ -8,7 +8,7 @@
 Some work must not run inside the request that triggers it, and must survive a restart of the API:
 
 - **Automatic assignment:** find the nearest available driver for a new order and assign it.
-- **Lost signal:** a driver with no position for more than 60 seconds becomes `no_signal` and stops receiving
+- **Lost signal:** a driver with no position for more than 60 seconds becomes `offline` and stops receiving
   assignments.
 - **Simulated notifications:** messages to the customer that the MVP only writes to a log.
 
@@ -31,13 +31,20 @@ Measured in a throwaway spike: pg-boss 12.42.0 requires Node 22.12 or later, is 
 (`import { PgBoss } from 'pg-boss'`) and can be instantiated. Starting it, creating its schema and running jobs were
 **not** checked, because no database was available.
 
+- **Queues as created on start** (`api/src/jobs/queues.ts`): `assign-order` with policy `exclusive` (one waiting or
+  running job per order through `singletonKey`; 3 retries with backoff, and after the last one the order gets
+  `assignment_failed`), `driver-heartbeat` with policy `stately` (a slow pass absorbs the next ticks instead of piling
+  them up; no retries) scheduled every 15 seconds with `precision: 'second'`, and `notify` (`standard`, 5 retries). A
+  queue whose stored policy differs from the code stops the start with a clear message: pg-boss cannot change it.
+- **Threshold:** strictly more than 60 seconds without a sign of life.
+
 ## Consequences
 
 - One piece of infrastructure: the database that stores orders also stores jobs, and both are backed up together.
 - Throughput is bounded by PostgreSQL; the MVP's tens of jobs per minute are far from that limit.
 - **It does not guarantee** exactly-once execution: delivery is at least once, which is why every handler is
   idempotent.
-- **It does not guarantee** that the 60-second threshold is exact: a driver becomes `no_signal` at the first check
+- **It does not guarantee** that the 60-second threshold is exact: a driver becomes `offline` at the first check
   after the threshold, not at the second it was crossed.
 - **Not verified yet:** `start()`, schema creation and a full job cycle against PostgreSQL 16.
 

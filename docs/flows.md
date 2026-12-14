@@ -42,6 +42,9 @@ sequenceDiagram
   sees `busy` and gets 409. If a code path ever skipped the lock, the partial unique index on `orders(driver_id)` for
   active states still rejects the second insert. T5 tests it with two parallel requests.
 - **Unassign:** `assigned → created`, the driver goes back to `available` and gets `order:unassigned`.
+- **Timeline and notices:** a search that finds nobody adds `assignment_failed` to the order's timeline. Assigned, in
+  transit, delivered and failed each queue a **simulated** notice (`notify`): a row in `notifications` with the order
+  code and the state, never the link; nothing is sent.
 
 ## 3. Shift and positions — RQ-1, RQ-3
 
