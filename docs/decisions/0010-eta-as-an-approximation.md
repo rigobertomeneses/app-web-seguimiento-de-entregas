@@ -1,6 +1,6 @@
 # 0010. The estimated time of arrival is an approximation, and says so
 
-- Status: accepted (implemented in the API; the screens that label it come later)
+- Status: accepted (implemented in the API, the panel and the app, always labelled «aprox.»)
 - Date: 2026-12-14
 
 ## Context

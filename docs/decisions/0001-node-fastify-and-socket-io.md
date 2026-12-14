@@ -1,6 +1,6 @@
 # 0001. Node.js with Fastify and Socket.IO, authenticated at the handshake
 
-- Status: proposed (not implemented yet; the handshake, rooms and reconnection were measured in a throwaway spike)
+- Status: accepted (implemented with Fastify 5.12 and Socket.IO 4.8; handshake, server-assigned rooms and resync on reconnection measured against the running API)
 - Date: 2026-12-14
 
 ## Context
@@ -33,8 +33,9 @@ transport close and received again.
 ## Consequences
 
 - One language across API, panel, app and contract; the contract package is imported, not copied.
-- Socket.IO adds reconnection with back-off, rooms and acknowledgements on top of WebSocket, with a long-polling
-  fallback.
+- Socket.IO adds reconnection with back-off, rooms and acknowledgements on top of WebSocket. Its long-polling
+  fallback is **not** used: the three clients connect with `transports: ['websocket']`, so a network that blocks
+  WebSocket gets no real time.
 - An expiring token does not close an open socket by itself; the authentication middleware runs again on every
   reconnection, so clients refresh the token before reconnecting.
 - **It does not guarantee** delivery of events emitted while a socket is disconnected: after a reconnection the socket

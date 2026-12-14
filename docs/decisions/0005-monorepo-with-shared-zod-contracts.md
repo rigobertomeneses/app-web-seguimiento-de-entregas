@@ -1,6 +1,6 @@
 # 0005. Monorepo with a shared contract package in Zod, fixed before the code
 
-- Status: proposed (not implemented yet)
+- Status: accepted (implemented: npm workspaces with `@faro/contracts` used by the API, the panel and the app)
 - Date: 2026-12-14
 
 ## Context

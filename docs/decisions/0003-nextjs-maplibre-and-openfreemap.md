@@ -1,6 +1,6 @@
 # 0003. Next.js for the panel and the tracking page, maps with MapLibre GL and OpenFreeMap
 
-- Status: proposed (not implemented yet; MapLibre GL with OpenFreeMap tiles was measured in a throwaway spike)
+- Status: accepted (implemented in the panel and the public tracking page with MapLibre GL 6 and OpenFreeMap `positron` and `dark` styles, checked in screenshots)
 - Date: 2026-12-14
 
 ## Context

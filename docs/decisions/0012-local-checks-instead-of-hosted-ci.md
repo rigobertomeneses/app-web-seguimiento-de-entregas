@@ -1,6 +1,6 @@
 # 0012. Local checks instead of a hosted pipeline
 
-- Status: proposed (not implemented yet)
+- Status: accepted (implemented as `npm run check`; the full run happens once before publishing)
 - Date: 2026-12-14
 
 ## Context

@@ -82,7 +82,8 @@ stateDiagram-v2
 | `in_transit → delivered` | driver of the order, with the right code | `delivered_at`; driver `busy → available`; tracking stops showing position and driver |
 | `picked_up/in_transit → failed` | driver of the order, dispatcher | `failed_at`, `failure_reason`; driver `busy → available` |
 
-Every transition runs in one transaction: `SELECT … FOR UPDATE` on the order (and on the driver when it changes),
+Every transition runs in one transaction: `SELECT … FOR NO KEY UPDATE` on the order (and `FOR UPDATE` on the driver
+when it changes; [why](decisions/0008-order-state-machine-with-row-locks.md)),
 check the current state, update, insert the `order_events` row, commit, then broadcast. A state that does not allow
 the action answers 409 `invalid_transition` with the current state.
 

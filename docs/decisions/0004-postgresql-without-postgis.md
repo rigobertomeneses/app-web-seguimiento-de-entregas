@@ -1,6 +1,6 @@
 # 0004. PostgreSQL without PostGIS, and straight-line distance for «nearest»
 
-- Status: proposed (not implemented yet; no connection to the database has been made)
+- Status: accepted (implemented on PostgreSQL 16; distances use haversine in the API)
 - Date: 2026-12-14
 
 ## Context

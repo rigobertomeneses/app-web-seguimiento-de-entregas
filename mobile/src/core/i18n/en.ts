@@ -7,7 +7,7 @@ export const en: Messages = {
     subtitle: 'Sign in to see today’s deliveries.',
     email: 'Email',
     emailPlaceholder: 'name@example.com',
-    password: 'Password',
+    passwordLabel: 'Password',
     submit: 'Sign in',
     submitting: 'Signing in…',
     showPassword: 'Show password',

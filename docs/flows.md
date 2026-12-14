@@ -1,6 +1,6 @@
 # Flows
 
-Each flow names the requirement it covers (RQ-n), who acts, and what is stored and broadcast. Shapes and error codes:
+Each flow says who acts and what is stored and broadcast. Shapes and error codes:
 [API contract](api.md). Tables and states: [database](database.md).
 
 ## 1. Log in and connect
@@ -14,7 +14,7 @@ Each flow names the requirement it covers (RQ-n), who acts, and what is stored a
 3. Wrong password or unknown email: 401 `invalid_credentials`, same message for both. Expired token on any call or on
    the handshake: the client clears it and goes back to login.
 
-## 2. Create and assign an order — RQ-2, RQ-6
+## 2. Create and assign an order
 
 ```mermaid
 sequenceDiagram
@@ -40,13 +40,13 @@ sequenceDiagram
   two clicks do not start two searches.
 - **Concurrency:** two dispatchers assigning the same driver at the same time: both lock the driver row; the second
   sees `busy` and gets 409. If a code path ever skipped the lock, the partial unique index on `orders(driver_id)` for
-  active states still rejects the second insert. T5 tests it with two parallel requests.
+  active states still rejects the second insert. The API tests check it with two parallel requests.
 - **Unassign:** `assigned → created`, the driver goes back to `available` and gets `order:unassigned`.
 - **Timeline and notices:** a search that finds nobody adds `assignment_failed` to the order's timeline. Assigned, in
   transit, delivered and failed each queue a **simulated** notice (`notify`): a row in `notifications` with the order
   code and the state, never the link; nothing is sent.
 
-## 3. Shift and positions — RQ-1, RQ-3
+## 3. Shift and positions
 
 1. The driver taps «Iniciar turno»: the app asks for foreground location permission (once), then
    `POST /me/shift { onShift: true }`. Denied permission: the shift does not start and the app explains how to enable it.
@@ -59,9 +59,9 @@ sequenceDiagram
 5. «Terminar turno» with no active order: `onShift: false`, status `offline`, positions stop.
 
 **Does not cover:** background location. With the app in the background or the screen locked, positions stop until
-it comes back (decision D-18; Expo Go does not allow background location).
+it comes back (Expo Go does not allow background location; [ADR 0006](decisions/0006-driver-app-in-expo-go-foreground-location.md)).
 
-## 4. Pick up, deliver with code, or fail — RQ-3, RQ-6
+## 4. Pick up, deliver with code, or fail
 
 1. `assigned → picked_up` (driver taps «Retiré el pedido»): the tracking page starts showing the map and the driver's
    short name.
@@ -82,7 +82,7 @@ the phone's zone, because the API reads `date` as a day there.
 1), one was failed with its reason, and one locked after three wrong codes and stayed `in_transit`; each step left its
 event in `order_events`.
 
-## 5. Reconnection without loss — RQ-5
+## 5. Reconnection without loss
 
 ```mermaid
 sequenceDiagram
@@ -98,7 +98,7 @@ sequenceDiagram
   A-->>A: broadcast only seq 50 as the marker; the panel draws 41..50 as route when it reloads the detail
 ```
 
-- **Measured in the F0 spike** (Socket.IO 4.8, Fastify 5): a reconnected socket gets a new id, loses its rooms and
+- **Measured in a throwaway prototype** (Socket.IO 4.8, Fastify 5): a reconnected socket gets a new id, loses its rooms and
   does not receive what was emitted while it was away. That is why every client calls `state:sync` on every
   `connect`, and why the server joins rooms on connection instead of trusting the client.
 - **Resending is safe:** if the ack was lost and the app sends 41..50 again, the unique `(driver_id, seq)` turns them
@@ -117,7 +117,7 @@ sequenceDiagram
   grows past 2 000 positions (the oldest are dropped and the app logs it), or a reinstall followed by a shift started
   offline before the first `state:sync`: those numbers can collide with stored ones and be discarded as duplicates.
 
-## 6. Driver without signal — RQ-7
+## 6. Driver without signal
 
 - The `driver-heartbeat` job runs every 15 s: a driver on shift with `last_seen_at` older than 60 s goes to `offline`,
   `dispatch` gets `driver:status`, and the panel draws them gray and dashed. An active order stays assigned; the
@@ -125,7 +125,7 @@ sequenceDiagram
 - A position or a reconnection brings them back to `available` or `busy`.
 - Offline drivers are never candidates for automatic or manual assignment.
 
-## 7. Public tracking link — RQ-4
+## 7. Public tracking link
 
 1. On creation the API generates the token and returns the link once to the dispatcher (`trackingUrl`). The simulated
    notification stores the template and the order code, not the link.
@@ -138,13 +138,13 @@ sequenceDiagram
    limiting, so the page cannot be used to probe for orders.
 
 **Does not guarantee:** that only the recipient opens the link. Whoever has it sees the code and the position while
-the order is on its way (D-21). That is the limit of a link without an account, and it is written in the README.
+the order is on its way. That is the limit of a link without an account, and it is written in the README.
 - **ETA refresh:** the API computes the ETA when the order is read and has no event per position, so the order detail
   reloads every 30 s while the parcel is on its way and the tracking page asks `state:sync` every 30 s; the marker
   itself moves with every `driver:moved`. The page decides what to draw from the status as well, so a position or a
   code that arrived in a final state is still not shown.
 
-## 8. Simulator — RQ-8, RQ-9
+## 8. Simulator
 
 `npm run simulate` logs in as the seed drivers, starts their shifts and sends a position every second along routes
 precomputed with OSRM and stored in `api/data/routes/routes.json` ([ADR 0011](decisions/0011-simulator-routes-precomputed-with-osrm.md)).
@@ -163,19 +163,3 @@ like the app.
 | `SIM_API_URL` | API base URL (default `http://localhost:4100`) |
 
 Ctrl+C ends the shifts of drivers without an active order and closes the sockets.
-
-## Coverage
-
-| RQ | Flows |
-|---|---|
-| RQ-1 Live map | 3, 5 |
-| RQ-2 Create and assign | 2 |
-| RQ-3 Driver states and location | 3, 4 |
-| RQ-4 Public link without leaks | 7 |
-| RQ-5 Reconnection without loss | 5 |
-| RQ-6 Valid transitions and concurrency | 2, 4, [states](database.md#order-states) |
-| RQ-7 No signal after 60 s | 6 |
-| RQ-8 Simulator | 8 |
-| RQ-9 Latency measured | 8 (measured in F6) |
-| RQ-10 Spanish/English, light/dark | Every screen of the sketches; not a flow |
-| RQ-11 Docs and README | Not a flow (F7) |

@@ -1,6 +1,6 @@
 # 0009. Customers follow a public link with an unguessable token; the delivery code is shown there
 
-- Status: proposed (not implemented yet)
+- Status: accepted (implemented; only the SHA-256 of the token is stored, and the public page was checked in every state and with an invalid link)
 - Date: 2026-12-14
 
 ## Context

@@ -104,7 +104,7 @@ export default function LoginScreen() {
         <TextField
           ref={passwordRef}
           testID="login-password"
-          label={t('login.password')}
+          label={t('login.passwordLabel')}
           icon="lock"
           value={password}
           onChangeText={setPassword}

@@ -1,6 +1,6 @@
 # 0007. Lossless reconnection: numbered positions, idempotent upload, current state on reconnect
 
-- Status: proposed (not implemented yet; Socket.IO's reconnection behaviour was observed in a throwaway spike)
+- Status: accepted (implemented; a network cut of about 34 s on an Android emulator left `seq` 1–148 with no gaps or duplicates, and the simulator showed the same with a 20 s cut)
 - Date: 2026-12-14
 
 ## Context

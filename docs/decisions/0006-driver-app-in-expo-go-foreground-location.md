@@ -1,6 +1,6 @@
 # 0006. Driver app in React Native with Expo Go, location in the foreground during the shift
 
-- Status: proposed (not implemented yet; map and foreground location were measured in Expo Go in a throwaway spike)
+- Status: accepted (implemented; foreground location, shift and outbox measured on an Android emulator in Expo Go, SDK 58; not tried on a physical phone)
 - Date: 2026-12-14
 
 ## Context

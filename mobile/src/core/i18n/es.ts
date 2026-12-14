@@ -6,7 +6,7 @@ export const es = {
     subtitle: 'Ingresá para ver tus entregas del día.',
     email: 'Correo',
     emailPlaceholder: 'nombre@example.com',
-    password: 'Contraseña',
+    passwordLabel: 'Contraseña',
     submit: 'Ingresar',
     submitting: 'Ingresando…',
     showPassword: 'Mostrar contraseña',
