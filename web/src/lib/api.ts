@@ -1,6 +1,7 @@
 // Fetch client for /api/v1. Errors carry the stable `code` of docs/api.md; the UI translates the code and never
 // shows the server's `message`. A 401 on an authenticated call clears the session and sends the user to login.
 import {
+  finalOrderStatuses,
   LoginResponse,
   TrackingView,
   type ApiError,
@@ -10,9 +11,15 @@ import {
   type LoginRequest,
   type Order,
   type OrderDetail,
+  type Page,
 } from '@faro/contracts';
 import { API_BASE } from './config';
 import { clearSession, readSession } from './session';
+
+/** The API reads `date` as a day in Buenos Aires, where the operation runs. */
+function todayInBuenosAires(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
+}
 
 /** Codes produced by the client itself, next to the ErrorCode values of the contract. */
 export type ClientErrorCode = 'network_error' | 'sync_timeout' | 'unexpected_response';
@@ -113,6 +120,9 @@ export const api = {
     apiFetch<OrderDetail>(`/orders/${orderId}`, { locale, signal }),
   candidates: (orderId: number, locale: string, signal?: AbortSignal) =>
     apiFetch<Candidate[]>(`/orders/${orderId}/candidates`, { locale, signal }),
+  /** Today's finished orders (Buenos Aires day): `state:sync` lists only open ones. */
+  finishedToday: (locale: string) =>
+    apiFetch<Page<Order>>(`/orders?status=${finalOrderStatuses.join(',')}&date=${todayInBuenosAires()}&pageSize=100`, { locale }),
   unassign: (orderId: number, locale: string) => apiFetch<Order>(`/orders/${orderId}/unassign`, { method: 'POST', body: {}, locale }),
   cancel: (orderId: number, reason: string, locale: string) =>
     apiFetch<Order>(`/orders/${orderId}/cancel`, { method: 'POST', body: { reason }, locale }),

@@ -4,6 +4,7 @@
 import type { ClientToServerEvents, ServerToClientEvents, SyncAnswer } from '@faro/contracts';
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { io, type Socket } from 'socket.io-client';
+import { api } from '@/lib/api';
 import { API_URL } from '@/lib/config';
 import { initialLiveState, liveReducer, type LiveAction } from './state';
 import { LatencyWindow } from './latency';
@@ -14,11 +15,12 @@ const SYNC_TIMEOUT_MS = 8_000;
 
 interface Options {
   token: string | null;
+  locale: string;
   /** The handshake was refused with `unauthenticated`: the token expired. */
   onUnauthorized: () => void;
 }
 
-export function useLiveDispatch({ token, onUnauthorized }: Options) {
+export function useLiveDispatch({ token, locale, onUnauthorized }: Options) {
   const [state, dispatch] = useReducer(liveReducer, initialLiveState);
   const [p95, setP95] = useState<number | null>(null);
   const socketRef = useRef<ClientSocket | null>(null);
@@ -40,8 +42,10 @@ export function useLiveDispatch({ token, onUnauthorized }: Options) {
       const answer = ack as SyncAnswer;
       if (!('drivers' in answer)) return dispatch({ type: 'sync_failed', code: 'unexpected_response' });
       dispatch({ type: 'sync', drivers: answer.drivers, orders: answer.orders });
+      // `state:sync` lists open orders only; the day's finished ones come by REST so «Terminados» survives a reload.
+      api.finishedToday(locale).then((page) => dispatch({ type: 'finished_loaded', orders: page.items }), () => {});
     });
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     if (!token) return;

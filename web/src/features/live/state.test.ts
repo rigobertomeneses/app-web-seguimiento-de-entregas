@@ -134,3 +134,15 @@ describe('automatic assignment', () => {
     expect(s.assignmentFailed[10]).toBeUndefined();
   });
 });
+
+describe('finished_loaded', () => {
+  it('adds the day\'s finished orders and keeps a newer copy already in the state', () => {
+    const base = { id: 1, status: 'delivered', updatedAt: '2026-12-14T10:00:00Z' } as never;
+    const newer = { id: 1, status: 'delivered', updatedAt: '2026-12-14T11:00:00Z' } as never;
+    const other = { id: 2, status: 'failed', updatedAt: '2026-12-14T09:00:00Z' } as never;
+    const withNewer = liveReducer(initialLiveState, { type: 'order_updated', order: newer });
+    const next = liveReducer(withNewer, { type: 'finished_loaded', orders: [base, other] });
+    expect(next.orders[1]).toBe(newer);
+    expect(next.orders[2]).toBe(other);
+  });
+});

@@ -111,6 +111,9 @@ sequenceDiagram
   A batch the API refuses (`driver_off_shift`, `validation_failed`) is dropped and counted, so it cannot block the
   queue. **Measured** on an Android emulator (Expo Go, SDK 58): network cut about 34 s, positions 110–121 queued and
   stored in one batch a second after the network came back, `seq` 1–148 with no gaps or duplicates in the database.
+- **«Terminados» in the panel:** `state:sync` lists open orders only, so after each sync the panel also asks
+  `GET /orders` for the day's delivered, failed and cancelled orders (Buenos Aires day); a newer copy already on
+  screen wins.
 - **Panel and tracking page** replace their state with the `state:sync` answer; while disconnected they show
   «Reconectando…» and keep the last known positions in gray.
 - **Does not cover:** positions taken while the app was closed (it does not read location then), an outbox that
@@ -146,7 +149,8 @@ the order is on its way. That is the limit of a link without an account, and it 
 
 ## 8. Simulator
 
-`npm run simulate` logs in as the seed drivers, starts their shifts and sends a position every second along routes
+`npm run simulate` logs in as the seed drivers that are on shift (seven: the demo day leaves one off, free for the
+app on an emulator) and sends a position every second along routes
 precomputed with OSRM and stored in `api/data/routes/routes.json` ([ADR 0011](decisions/0011-simulator-routes-precomputed-with-osrm.md)).
 It moves its orders through the real API: picks up when it leaves, starts, and delivers with the right code near the
 destination (it reads the code from the database: it is a development tool). It uses the same socket events and `seq`

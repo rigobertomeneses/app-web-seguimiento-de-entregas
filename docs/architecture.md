@@ -70,7 +70,7 @@ nothing else.
 | One transition table and row locks | Order states cannot be skipped and two dispatchers cannot give one driver two orders | [ADR 0008](decisions/0008-order-state-machine-with-row-locks.md) |
 | Unguessable public link and a delivery code | The recipient follows the order without an account; the code proves the driver was at the door | [ADR 0009](decisions/0009-public-tracking-link-and-delivery-code.md) |
 | ETA as an approximation | No routing engine or traffic data; the screens say «aprox.» | [ADR 0010](decisions/0010-eta-as-an-approximation.md) |
-| Simulator routes precomputed with OSRM | Eight drivers on real streets, offline and repeatable | [ADR 0011](decisions/0011-simulator-routes-precomputed-with-osrm.md) |
+| Simulator routes precomputed with OSRM | Drivers on real streets, offline and repeatable | [ADR 0011](decisions/0011-simulator-routes-precomputed-with-osrm.md) |
 | Local checks | `npm run check` instead of a hosted pipeline | [ADR 0012](decisions/0012-local-checks-instead-of-hosted-ci.md) |
 
 ## The API

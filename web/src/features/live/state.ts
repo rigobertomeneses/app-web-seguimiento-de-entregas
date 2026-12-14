@@ -40,6 +40,7 @@ export type LiveAction =
   | { type: 'driver_moved'; payload: DriverMoved }
   | { type: 'driver_status'; payload: { driverId: number; status: DriverStatus; lastSeenAt: string | null } }
   | { type: 'order_updated'; order: Order }
+  | { type: 'finished_loaded'; orders: Order[] }
   | { type: 'assignment_failed'; orderId: number }
   | { type: 'auto_assign_requested'; orderId: number }
   | { type: 'auto_assign_rejected'; orderId: number };
@@ -135,6 +136,16 @@ export function liveReducer(state: LiveState, action: LiveAction): LiveState {
         ...state,
         drivers: { ...state.drivers, [d.id]: { ...d, status: p.status, lastSeenAt: p.lastSeenAt ?? d.lastSeenAt } },
       };
+    }
+
+    case 'finished_loaded': {
+      // Today's finished orders, fetched after each sync; a newer copy already in the state wins.
+      const orders = { ...state.orders };
+      for (const o of action.orders) {
+        const prev = orders[o.id];
+        if (!prev || Date.parse(prev.updatedAt) <= Date.parse(o.updatedAt)) orders[o.id] = o;
+      }
+      return { ...state, orders };
     }
 
     case 'order_updated': {

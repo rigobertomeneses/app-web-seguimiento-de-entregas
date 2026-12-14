@@ -69,7 +69,7 @@ function Dispatch({ session, onLogout, onExpired }: { session: Session; onLogout
   const errorText = useErrorText();
   const locale = useLocale();
   const [theme] = useTheme();
-  const { state: live, dispatch, retry, p95 } = useLiveDispatch({ token: session.accessToken, onUnauthorized: onExpired });
+  const { state: live, dispatch, retry, p95 } = useLiveDispatch({ token: session.accessToken, locale, onUnauthorized: onExpired });
   const counts = useMemo(() => indicators(live), [live]);
   const [query, setQuery] = useState('');
   const [selection, setSelection] = useState<Selection>(null);
