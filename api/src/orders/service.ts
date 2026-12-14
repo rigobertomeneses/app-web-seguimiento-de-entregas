@@ -47,7 +47,11 @@ interface Effects {
 }
 
 async function lockOrder(tx: Tx, id: number): Promise<OrderRow> {
-  const [row] = await tx.select().from(orders).where(eq(orders.id, id)).for('update');
+  // NO KEY UPDATE, not UPDATE: a batch of positions holds the driver row and then asks for KEY SHARE on the order
+  // (foreign key driver_locations.order_id), while a transition holds the order and then locks the driver. With
+  // FOR UPDATE both wait on each other (deadlock 40P01, reproduced delivering during an upload); NO KEY UPDATE does
+  // not conflict with KEY SHARE and still serialises transitions of the same order.
+  const [row] = await tx.select().from(orders).where(eq(orders.id, id)).for('no key update');
   if (!row) throw new AppError('not_found');
   return row;
 }

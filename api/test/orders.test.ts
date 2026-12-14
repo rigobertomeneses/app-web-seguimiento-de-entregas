@@ -177,6 +177,29 @@ describe('concurrency', () => {
     await call('POST', `/orders/${o.id}/unassign`, 'dispatcher');
     expect([await driverStatus(2), await driverStatus(6)]).toEqual(['available', 'available']);
   });
+  it('delivers while the same driver uploads positions, without a deadlock (lock order: positions vs. transitions)', async () => {
+    await ready(7);
+    for (let round = 0; round < 10; round++) {
+      const created = await newOrder({ mode: 'manual', driverId: 7 });
+      const id = created.body.id as number;
+      await call('POST', `/orders/${id}/pickup`, 'driver7');
+      await call('POST', `/orders/${id}/start`, 'driver7');
+      const [row] = await t.ctx.db.select({ code: orders.deliveryCode }).from(orders).where(eq(orders.id, id));
+      const [d] = await t.ctx.db.select({ lastSeq: drivers.lastSeq }).from(drivers).where(eq(drivers.id, 7));
+      let seq = d!.lastSeq;
+      const batch = () => ({
+        positions: Array.from({ length: 20 }, () => ({
+          seq: ++seq, lat: -34.59, lng: -58.43, heading: 90, speedMps: 5, accuracyM: 5, recordedAt: new Date().toISOString(),
+        })),
+      });
+      const answers = await Promise.all([
+        call('POST', `/orders/${id}/deliver`, 'driver7', { code: row!.code }),
+        call('POST', '/me/positions', 'driver7', batch()),
+        call('POST', '/me/positions', 'driver7', batch()),
+      ]);
+      expect(answers.map((a) => a.status)).toEqual([200, 200, 200]);
+    }
+  });
 });
 
 describe('permissions', () => {
