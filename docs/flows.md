@@ -126,10 +126,23 @@ the order is on its way (D-21). That is the limit of a link without an account, 
 
 ## 8. Simulator — RQ-8, RQ-9
 
-`npm run simulate` logs in as the eight seed drivers, starts their shifts, takes the orders the seed assigned, and
-sends positions every second along routes precomputed with OSRM and stored in `simulator/routes.json` (with OSRM's
-attribution). Each position carries `recordedAt`; F6 measures the time from it to the panel receiving `driver:moved`.
-The simulator uses the same socket events as the app: nothing in the API knows it is not a phone.
+`npm run simulate` logs in as the seed drivers, starts their shifts and sends a position every second along routes
+precomputed with OSRM and stored in `api/data/routes/routes.json` ([ADR 0011](decisions/0011-simulator-routes-precomputed-with-osrm.md)).
+It moves its orders through the real API: picks up when it leaves, starts, and delivers with the right code near the
+destination (it reads the code from the database: it is a development tool). It uses the same socket events and `seq`
+numbering as the app; nothing in the API knows it is not a phone. While its network is cut it changes no order state,
+like the app.
+
+| Variable | Effect |
+|---|---|
+| `SIM_SPEED` | Multiplies the vehicle speed (default 1) |
+| `SIM_DROP=driverKey:seconds@start` | Cuts that driver's socket for that long; positions queue and arrive in one batch |
+| `SIM_DURATION_S` | Stops the run after that many seconds |
+| `SIM_DRIVERS` | Only those drivers (comma-separated keys) |
+| `SIM_LATENCY_LOG` | Writes a CSV with `seq`, `recordedAt`, `sentAt` and `ackAt` |
+| `SIM_API_URL` | API base URL (default `http://localhost:4100`) |
+
+Ctrl+C ends the shifts of drivers without an active order and closes the sockets.
 
 ## Coverage
 

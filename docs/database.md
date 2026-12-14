@@ -92,3 +92,12 @@ The fictitious company «Jacarandá Envíos»: `admin@example.com`, `dispatcher@
 `driver1@example.com` … `driver8@example.com`, a depot and 40 invented addresses on real streets of Palermo, Villa
 Crespo and Almagro (Buenos Aires). Every seed user has the demo password written in
 [development](development.md#demo-users).
+
+`npm run seed` truncates every table of the database in `DATABASE_URL` (its name must start with
+`seguimiento_entregas`) and writes:
+
+- **Base:** 12 orders `created` (JE-1040 … JE-1051) and every driver off shift with no positions. The API tests depend
+  on exactly this; `--base` stops here.
+- **Demo day (default):** 12 more orders (JE-1028 … JE-1039) — 2 assigned, 1 picked up, 4 in transit, 4 delivered and
+  1 failed with its reason — with their events and timestamps, a recorded path every 3 s along each driver's route,
+  `last_seq` consistent with it, and one driver off shift. No `notifications` rows.

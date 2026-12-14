@@ -1,6 +1,6 @@
 # 0011. Simulator routes precomputed once with OSRM and stored as GeoJSON
 
-- Status: proposed (not implemented yet; no route has been requested yet)
+- Status: accepted (implemented: 12 requests to the public OSRM server, stored in `api/data/routes/routes.json`)
 - Date: 2026-12-14
 
 ## Context
@@ -26,7 +26,12 @@ use, and the demo should run without network access to anything but the map tile
 - No request reaches OSRM during a normal run.
 - **It does not guarantee** that the routes are current: streets can change after they were captured.
 - **It does not guarantee** realistic driving: speed along a route is a configuration value, not traffic.
-- Regenerating the routes means running the script again within OSRM's usage policy.
+- Regenerating the routes means running the script again within OSRM's usage policy: `npm run -w api build-routes`
+  does nothing if the file exists, `-- --force` asks again, and a failed request writes nothing.
+- The public server only offers the **car** profile: bikes and motorcycles follow car routes, at their own speed.
+- A route is used for an order only if it ends within 60 m of the destination and starts within 150 m of the driver;
+  otherwise the driver stays still and the simulator says so, rather than inventing a path. After a delivery the
+  driver stays at the address: driving a route backwards would ignore one-way streets.
 
 ## Alternatives considered
 

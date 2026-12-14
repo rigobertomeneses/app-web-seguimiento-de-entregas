@@ -9,6 +9,7 @@
     "migrate": "tsx --env-file=.env src/db/migrate.ts",
     "db:generate": "drizzle-kit generate",
     "seed": "tsx --env-file=.env seed/seed.ts",
+    "build-routes": "tsx src/simulator/build-routes.ts",
     "simulate": "tsx --env-file=.env src/simulator/run.ts",
     "typecheck": "tsc --noEmit -p .",
     "lint": "eslint src seed test",

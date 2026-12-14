@@ -15,7 +15,8 @@
 npm install
 npm run db:init        # local PostgreSQL cluster in .pgdata/ on localhost:5440; writes api/.env
 npm run migrate
-npm run seed           # «Jacarandá Envíos»: 2 staff users, 8 drivers, 12 orders; prints tracking tokens
+npm run seed           # «Jacarandá Envíos» with a demo day; prints tracking tokens (`-- --base` for the bare data)
+npm run simulate       # eight drivers moving on real streets (docs/flows.md § 8)
 npm run dev:api        # http://localhost:4100/api/v1/health
 npm run dev:web        # http://localhost:3100 (panel and public tracking page)
 npm run dev:mobile     # Expo: open it in Expo Go
