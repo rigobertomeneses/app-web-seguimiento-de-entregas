@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 const skipTests = process.argv.includes('--no-tests');
 const steps = [
-  ['lint', 'npx', ['eslint', 'packages/contracts/src', 'api/src', 'api/seed', 'api/test', 'web/src', 'mobile/src', 'mobile/app']],
+  ['lint', 'npx', ['eslint', 'packages/contracts/src', 'api/src', 'api/seed', 'api/scripts', 'api/test', 'web/src', 'mobile/src', 'mobile/app']],
   ['types: contracts', 'npm', ['run', 'typecheck', '-w', '@faro/contracts']],
   ['types: api', 'npm', ['run', 'typecheck', '-w', 'api']],
   ['types: web', 'npm', ['run', 'typecheck', '-w', 'web']],

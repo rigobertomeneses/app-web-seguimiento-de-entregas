@@ -30,7 +30,14 @@ export async function startJobs(ctx: Ctx): Promise<void> {
     await boss.updateQueue(name, rest);
   }
 
-  await boss.work<AssignOrderData, void, { includeMetadata: true }>(QUEUES.assignOrder, { includeMetadata: true }, async (jobs) => {
+  // pg-boss defaults (one job per fetch, a fetch every 2 s) served a burst of new orders one every 2 s: 30 orders a
+  // second apart waited up to 30 s (docs/realtime.md). One job per fetch keeps a failure from failing a whole batch;
+  // `burstWhenBatchFull` fetches again at once while jobs keep coming, and two local workers search in parallel (a
+  // lost race for a driver already moves on to the next candidate).
+  const assignWorker = {
+    includeMetadata: true, batchSize: 1, pollingIntervalSeconds: 0.5, burstWhenBatchFull: true, localConcurrency: 2,
+  } as const;
+  await boss.work<AssignOrderData, void, typeof assignWorker>(QUEUES.assignOrder, assignWorker, async (jobs) => {
     for (const job of jobs) {
       try {
         await runAssignOrder(ctx, job.data.orderId);

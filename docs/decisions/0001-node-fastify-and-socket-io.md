@@ -43,8 +43,9 @@ transport close and received again.
   ([ADR 0007](0007-lossless-reconnection-with-sequence-numbers.md)).
 - **It does not guarantee** horizontal scaling: rooms live in one process. More than one API instance would need a
   Socket.IO adapter, which the MVP does not include.
-- **Not verified yet:** latency from a position to the panel under the simulator's load (to be measured as p50 and
-  p95).
+- **Measured** on one machine ([realtime](../realtime.md)): from a position to the dispatch socket, p50 12 ms and
+  p95 17 ms with 8 drivers, p50 37 ms and p95 116 ms with 50, one position per second each. One process is enough
+  at that scale; the figures do not include a real network or the browser's paint.
 
 ## Alternatives considered
 

@@ -247,9 +247,11 @@ history and the profile, and an order's detail with its actions) are built on th
   of silence.
 - **Real notifications.** `notify` only writes a row.
 
-**Not verified yet:** the end-to-end latency from a position to the panel under the simulator's load (p50 and p95);
-the run that measures it is described in [flows §8](flows.md#8-simulator). The reconnection without loss
-was measured on an Android emulator ([flows §5](flows.md#5-reconnection-without-loss)).
+**Measured** on one machine ([realtime.md](realtime.md), with its conditions and limits): from a position's
+`recordedAt` to the dispatch socket, p50 12 ms and p95 17 ms with 8 drivers, p50 37 ms and p95 116 ms with 50, one
+position per second each; five network cuts with no position lost or stored twice; the automatic assignment queue
+takes about one order every two seconds. The browser's paint is not included. The reconnection without loss was
+also measured on an Android emulator ([flows §5](flows.md#5-reconnection-without-loss)).
 
 ## Known limits
 

@@ -37,6 +37,9 @@ Measured in a throwaway spike: pg-boss 12.42.0 requires Node 22.12 or later, is 
   them up; no retries) scheduled every 15 seconds with `precision: 'second'`, and `notify` (`standard`, 5 retries). A
   queue whose stored policy differs from the code stops the start with a clear message: pg-boss cannot change it.
 - **Threshold:** strictly more than 60 seconds without a sign of life.
+- **Worker of `assign-order`:** one job per fetch, a fetch every 0.5 s, fetching again at once while jobs keep coming,
+  two local workers. The defaults (a fetch every 2 s, one worker) made a burst of 30 orders wait up to 30 s
+  ([measurements](../realtime.md#automatic-assignment)).
 
 ## Consequences
 
