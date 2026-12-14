@@ -11,12 +11,19 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0FA46C",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "blockedPermissions": [
+        "ACCESS_BACKGROUND_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -24,13 +31,29 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      "expo-splash-screen",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0F1A17",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160
+        }
+      ],
       "expo-localization",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Faro usa tu ubicación sólo durante el turno y con la app abierta, para asignarte pedidos cercanos y mostrar el envío al cliente."
+        }
+      ],
       "@react-native-community/datetimepicker"
     ],
     "scheme": "faro",
     "splash": {
-      "backgroundColor": "#0F1A17"
+      "backgroundColor": "#0F1A17",
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain"
     }
   }
 }

@@ -96,10 +96,19 @@ sequenceDiagram
   `connect`, and why the server joins rooms on connection instead of trusting the client.
 - **Resending is safe:** if the ack was lost and the app sends 41..50 again, the unique `(driver_id, seq)` turns them
   into `duplicates: 10` and nothing changes.
+- **How the app detects a cut:** a socket can still report «connected» after the network is gone, until the next
+  ping. If a batch gets no ack in 10 s the app forces a reconnection, so the queue waits seconds, not minutes. If the
+  socket stays down more than 15 s the app sends the queue over `POST /me/positions` instead.
+- **Outbox on the phone:** stored per driver in AsyncStorage, the counter and the queue written together, so a failed
+  write does not consume a number. On each `state:sync` the counter jumps to `lastSeq + 1` if it fell behind.
+  A batch the API refuses (`driver_off_shift`, `validation_failed`) is dropped and counted, so it cannot block the
+  queue. **Measured** on an Android emulator (Expo Go, SDK 58): network cut about 34 s, positions 110–121 queued and
+  stored in one batch a second after the network came back, `seq` 1–148 with no gaps or duplicates in the database.
 - **Panel and tracking page** replace their state with the `state:sync` answer; while disconnected they show
   «Reconectando…» and keep the last known positions in gray.
-- **Does not cover:** positions taken while the app was closed (it does not read location then), or an outbox that
-  grows past 2 000 positions (the oldest are dropped and the app logs it).
+- **Does not cover:** positions taken while the app was closed (it does not read location then), an outbox that
+  grows past 2 000 positions (the oldest are dropped and the app logs it), or a reinstall followed by a shift started
+  offline before the first `state:sync`: those numbers can collide with stored ones and be discarded as duplicates.
 
 ## 6. Driver without signal — RQ-7
 
