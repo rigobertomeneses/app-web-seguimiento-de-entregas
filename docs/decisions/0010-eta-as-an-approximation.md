@@ -1,6 +1,6 @@
 # 0010. The estimated time of arrival is an approximation, and says so
 
-- Status: proposed (not implemented yet)
+- Status: accepted (implemented in the API; the screens that label it come later)
 - Date: 2026-12-14
 
 ## Context
@@ -11,11 +11,14 @@ live traffic, which the project does not have: routes along streets exist only f
 
 ## Decision
 
-- **ETA = remaining distance ÷ average speed.** The remaining distance is measured along the order's route when there
-  is one, and otherwise as the straight line multiplied by a configurable detour factor. The average speed is a
-  configuration value.
-- **The ETA is recalculated** on status changes and, while the driver moves, at most every few seconds, and is emitted
-  as `order.eta_updated` with a flag that marks it as **approximate** ([api](../api.md)).
+- **ETA = straight-line distance from the driver to the destination × 1.3 (detour factor) ÷ the vehicle's average
+  speed** (moto 25 km/h, bike 15, car 20). Real drivers have no precomputed route, so the straight line is the only
+  distance available; the factor and the speeds are constants in `api/src/orders/eta.ts`.
+- **Only while the parcel is on its way** (`picked_up`, `in_transit`) and the driver's position is known; otherwise
+  `eta` is `null`.
+- **No event of its own:** the ETA travels inside `Order` and `TrackingView`, computed when they are read, so every
+  `order:updated`, `tracking:updated` and `state:sync` carries the current value with `approximate: true`
+  ([api](../api.md)).
 - **Every screen labels it as an estimate** («aprox.») and shows rounded minutes, never seconds.
 
 ## Consequences

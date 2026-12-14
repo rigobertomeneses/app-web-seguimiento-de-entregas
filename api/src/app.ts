@@ -14,6 +14,15 @@ import { createSocketServer } from './realtime/server.js';
 export async function buildApp(ctx: Ctx, opts: { logger?: boolean } = {}): Promise<FastifyInstance> {
   const app = Fastify({ logger: opts.logger ?? false, trustProxy: false });
   app.setErrorHandler(errorHandler);
+  // A bodyless POST with Content-Type: application/json (pickup, start, unassign…) is an empty object, not a 400.
+  app.addContentTypeParser('application/json', { parseAs: 'string' }, (_req, body, done) => {
+    if (body === '' || body === undefined) return done(null, {});
+    try {
+      done(null, JSON.parse(body as string));
+    } catch {
+      done(Object.assign(new Error('invalid JSON'), { statusCode: 400, code: 'FST_ERR_CTP_INVALID_JSON_BODY' }), undefined);
+    }
+  });
   await app.register(cors, { origin: ctx.config.webOrigins });
   await app.register(rateLimit, { global: false });
   await app.register(jwt, {

@@ -4,7 +4,8 @@ import { activeOrderStatuses, finalOrderStatuses, type Driver, type DriverStatus
 import { and, asc, eq, inArray, notInArray } from 'drizzle-orm';
 import type { Ctx } from '../context.js';
 import { driverLocations, drivers, orders, users } from '../db/schema.js';
-import { toDriver, toOrder } from '../domain/mappers.js';
+import { toDriver } from '../domain/mappers.js';
+import { toOrders } from '../orders/views.js';
 import { AppError } from '../http/errors.js';
 
 type Tx = Parameters<Parameters<Ctx['db']['transaction']>[0]>[0];
@@ -121,6 +122,5 @@ export async function loadOpenOrders(ctx: Ctx, driverId?: number): Promise<Order
   const rows = await ctx.db.select().from(orders)
     .where(driverId === undefined ? open : and(open, eq(orders.driverId, driverId)))
     .orderBy(asc(orders.windowStart), asc(orders.id));
-  const now = ctx.now();
-  return rows.map((o) => toOrder(o, { now }));
+  return toOrders(ctx, rows);
 }

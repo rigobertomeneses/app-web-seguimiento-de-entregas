@@ -16,6 +16,7 @@ share: change it first, then `packages/contracts` (Zod schemas), then the code.
 | Coordinates | `lat`, `lng` as decimal degrees (WGS 84), 6 decimals |
 | Distances | Metres (`distanceM`), straight line (haversine) unless a field says otherwise ([ADR 0004](decisions/0004-postgresql-without-postgis.md)) |
 | Pagination | `?page=1&pageSize=20` (max 100) → `{ "items": [...], "page", "pageSize", "total" }` |
+| Bodies | JSON. A `POST` without a body (pickup, start, unassign…) may omit the body or send `{}`; an empty body with `Content-Type: application/json` is read as `{}` |
 | Validation | Every body and every Socket.IO payload is parsed with the Zod schema of `packages/contracts`; a failure is 422 `validation_failed` (REST) or an ack `{ ok: false, code: "validation_failed" }` (socket) |
 
 ### Error codes
@@ -133,7 +134,7 @@ interface TrackingView {
   driver: { shortName: string; vehicle: 'moto' | 'bike' | 'car' } | null;      // only from assigned to in_transit
   position: LatLng & { heading: number | null; recordedAt: string } | null;   // only picked_up and in_transit
   destination: LatLng & { label: string };                                    // street and number only
-  deliveryCode: string | null;                                               // null once delivered, cancelled or failed
+  deliveryCode: string | null;                                               // only while picked_up or in_transit
   deliveredAt: string | null;
 }
 type LatLng = { lat: number; lng: number };
