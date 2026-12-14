@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
-import { connectionSlice, driverSlice, preferencesSlice, sessionSlice, shiftSlice } from './slices';
+import { connectionSlice, daySlice, driverSlice, preferencesSlice, sessionSlice, shiftSlice } from './slices';
 
 export const store = configureStore({
   reducer: {
@@ -9,6 +9,7 @@ export const store = configureStore({
     connection: connectionSlice.reducer,
     shift: shiftSlice.reducer,
     preferences: preferencesSlice.reducer,
+    day: daySlice.reducer,
   },
 });
 

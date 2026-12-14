@@ -73,7 +73,14 @@ it comes back (decision D-18; Expo Go does not allow background location).
      order can only be failed or handled by dispatch.
 4. «No pude entregar» with a reason (nobody home, wrong address, other): `failed`, driver back to `available`.
 
-State changes need a connection (D-20): offline, the buttons are disabled and the app says why.
+State changes need a connected and synced socket: offline, the buttons are disabled and the app says why;
+«Navigate» (the phone's maps app) still works. The failure reason travels as text in the driver's language, plus the
+optional detail («Other» requires it, up to 200 characters). Times and «today» are shown in Buenos Aires time whatever
+the phone's zone, because the API reads `date` as a day there.
+
+**Measured** on an Android emulator: one order went through every state with a wrong code first (`delivery_attempts`
+1), one was failed with its reason, and one locked after three wrong codes and stayed `in_transit`; each step left its
+event in `order_events`.
 
 ## 5. Reconnection without loss — RQ-5
 

@@ -3,7 +3,7 @@
 import { errorCodes, type ErrorCode } from '@faro/contracts';
 import { isAxiosError } from 'axios';
 
-export type ClientErrorCode = ErrorCode | 'network_error' | 'timeout' | 'driver_only' | 'location_denied' | 'unknown_error';
+export type ClientErrorCode = ErrorCode | 'network_error' | 'timeout' | 'driver_only' | 'location_denied' | 'offline' | 'unknown_error';
 
 export class AppFailure extends Error {
   constructor(

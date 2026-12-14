@@ -1,4 +1,4 @@
-// Redux state of the app core. Screens of later tasks add their own slices next to these.
+// Redux state of the app: session, driver and orders, connection, shift and outbox, the day list, preferences.
 import type { Driver, Order, User } from '@faro/contracts';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { ClientErrorCode } from '../api/errors';
@@ -112,6 +112,8 @@ interface ShiftState {
   discarded: number;
   /** Set when a backlog left the queue after an outage: «Se enviaron N posiciones, sin duplicados». */
   recovered: { sent: number; duplicates: number; at: string } | null;
+  /** Last reading queued on this phone: the driver's own marker on the delivery map. */
+  lastPosition: { lat: number; lng: number; heading: number | null } | null;
 }
 const shiftInitial: ShiftState = {
   pending: null,
@@ -123,6 +125,7 @@ const shiftInitial: ShiftState = {
   droppedByCap: 0,
   discarded: 0,
   recovered: null,
+  lastPosition: null,
 };
 
 export const shiftSlice = createSlice({
@@ -160,8 +163,44 @@ export const shiftSlice = createSlice({
     recoveredSeen(state) {
       state.recovered = null;
     },
+    positionRead(state, action: PayloadAction<ShiftState['lastPosition']>) {
+      state.lastPosition = action.payload;
+    },
     reset() {
       return shiftInitial;
+    },
+  },
+});
+
+// ---- day (the driver's orders of today, as GET /orders returned them) ----------------------------------------------
+// Live changes stay in `driver.orders`; screens merge both (deliveries/logic mergeOrders), newest copy wins.
+interface DayState {
+  date: string | null;
+  orders: Order[];
+  status: 'idle' | 'loading' | 'ready' | 'error';
+  error: ClientErrorCode | null;
+}
+const dayInitial: DayState = { date: null, orders: [], status: 'idle', error: null };
+
+export const daySlice = createSlice({
+  name: 'day',
+  initialState: dayInitial,
+  reducers: {
+    loading(state) {
+      state.status = 'loading';
+      state.error = null;
+    },
+    loaded(state, action: PayloadAction<{ date: string; orders: Order[] }>) {
+      state.date = action.payload.date;
+      state.orders = action.payload.orders;
+      state.status = 'ready';
+    },
+    failed(state, action: PayloadAction<ClientErrorCode>) {
+      state.status = 'error';
+      state.error = action.payload;
+    },
+    cleared() {
+      return dayInitial;
     },
   },
 });
@@ -183,4 +222,5 @@ export const actions = {
   connection: connectionSlice.actions,
   shift: shiftSlice.actions,
   preferences: preferencesSlice.actions,
+  day: daySlice.actions,
 };

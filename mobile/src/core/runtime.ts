@@ -14,6 +14,7 @@ import { asyncKeyValueStore } from './storage/asyncStorage';
 import { loadPreferences, savePreferences, type Preferences } from './storage/preferences';
 import { clearSession, isExpired, loadSession, saveProfile, saveSession } from './storage/secureSession';
 import { actions, store } from './store';
+import { loadDay } from '../features/deliveries/actions';
 
 let outbox: OutboxStore | null = null;
 /** Set when the queue had positions waiting while the socket was down: the next empty flush reports a recovery. */
@@ -40,9 +41,13 @@ const realtime = new RealtimeClient({
     store.dispatch(actions.driver.synced({ driver: answer.driver, orders: answer.orders }));
     store.dispatch(actions.connection.syncDone({ at: new Date().toISOString(), lastSeq: answer.lastSeq }));
     void afterSync(answer.lastSeq, answer.driver.onShift);
+    void loadDay(); // what changed while the socket was away (a delivery finished, a new assignment)
   },
   onOrder: (order) => store.dispatch(actions.driver.orderChanged(order)),
-  onOrderRemoved: (order) => store.dispatch(actions.driver.orderRemoved(order.id)),
+  onOrderRemoved: (order) => {
+    store.dispatch(actions.driver.orderRemoved(order.id));
+    void loadDay(); // the day list must forget it too
+  },
   onUnauthenticated: () => void signOut('session_expired'),
 });
 
@@ -68,6 +73,8 @@ const tracker = new PositionTracker({
   getStore: () => outbox,
   onQueued: (result, size) => {
     store.dispatch(actions.shift.queued({ seq: result.position.seq, size, dropped: result.dropped.length }));
+    const { lat, lng, heading } = result.position;
+    store.dispatch(actions.shift.positionRead({ lat, lng, heading }));
     if (result.dropped.length) console.warn(`outbox full: dropped ${result.dropped.length} oldest position(s)`);
     if (!store.getState().connection.synced) backlogPending = true;
   },
@@ -157,6 +164,7 @@ export async function signOut(reason: 'session_expired' | null = null): Promise<
   store.dispatch(actions.shift.reset());
   store.dispatch(actions.connection.reset());
   store.dispatch(actions.driver.cleared());
+  store.dispatch(actions.day.cleared());
   store.dispatch(actions.session.signedOut(reason));
 }
 

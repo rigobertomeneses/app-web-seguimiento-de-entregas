@@ -45,6 +45,39 @@ const paths = {
   check: <Path d="M5 12.5l4.5 4.5L19 7.5" />,
   refresh: <Path d="M20 11a8 8 0 0 0-14.6-4.5M4 4.5v4h4M4 13a8 8 0 0 0 14.6 4.5M20 19.5v-4h-4" />,
   power: <Path d="M12 3.5v8M7 6.5a7.5 7.5 0 1 0 10 0" />,
+  user: (
+    <>
+      <Circle cx={12} cy={8} r={3.8} />
+      <Path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6" />
+    </>
+  ),
+  history: <Path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4.5V9H8M12 7.5V12l3 2" />,
+  chevronLeft: <Path d="M15 5l-7 7 7 7" />,
+  chevronRight: <Path d="M9 5l7 7-7 7" />,
+  arrowRight: <Path d="M4.5 12h15M13.5 6l6 6-6 6" />,
+  home: <Path d="M4 11l8-7 8 7M6.5 9v10.5h11V9" />,
+  box: <Path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4v-9zM3.5 7.5L12 11.5l8.5-4M12 11.5v9" />,
+  globe: (
+    <>
+      <Circle cx={12} cy={12} r={8.5} />
+      <Path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z" />
+    </>
+  ),
+  moon: <Path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" />,
+  calendar: (
+    <>
+      <Rect x={3.5} y={5} width={17} height={15.5} rx={2.5} />
+      <Path d="M3.5 10h17M8 3v4M16 3v4" />
+    </>
+  ),
+  backspace: <Path d="M8.5 5.5h11a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-11L3 12l5.5-6.5zM11.5 9.5l5 5M16.5 9.5l-5 5" />,
+  note: <Path d="M5.5 3.5h9l4 4v13h-13v-17zM14.5 3.5v4h4M8.5 12h7M8.5 15.5h7" />,
+  pin: (
+    <>
+      <Path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" />
+      <Circle cx={12} cy={10} r={2.3} />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof paths;
