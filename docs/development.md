@@ -60,6 +60,23 @@ npm run check -- --no-tests # the same without tests
 There is no hosted CI ([ADR 0012](decisions/0012-local-checks-instead-of-hosted-ci.md)): nothing is pushed without
 this check green. API tests run against `seguimiento_entregas_test`, which they wipe and seed.
 
+### Last full run
+
+2026-12-14, on the development machine (Windows 11, Node 26.13, PostgreSQL 16.13 on port 5440):
+
+| Step | Result |
+|---|---|
+| Lint, types of contracts, API, panel and app | Pass |
+| API tests (Vitest) | 62: 61 passed in the full run; one new test failed because it reused a driver another test leaves busy. The test was fixed (not the API) and its file re-run: 19 of 19 |
+| Panel tests (Vitest) | 54 passed |
+| App tests (Jest) | 57 passed |
+| Panel build (`next build`) | Pass |
+| Hook tests (`python -m unittest discover -s .claude/hooks/tests`) | 24 passed |
+
+The test-database guard was also seen failing on purpose: with `TEST_DATABASE_URL` pointing at a database named
+`otra_base`, the run stops with «Refusing to use database "otra_base": only seguimiento_entregas* databases are
+allowed».
+
 ## Ports
 
 | Port | What |

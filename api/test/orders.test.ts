@@ -178,14 +178,16 @@ describe('concurrency', () => {
     expect([await driverStatus(2), await driverStatus(6)]).toEqual(['available', 'available']);
   });
   it('delivers while the same driver uploads positions, without a deadlock (lock order: positions vs. transitions)', async () => {
-    await ready(7);
+    // Driver 1 is free again after the full cycle above (driver 7 keeps the order it took in «create»).
+    await ready(1);
     for (let round = 0; round < 10; round++) {
-      const created = await newOrder({ mode: 'manual', driverId: 7 });
+      const created = await newOrder({ mode: 'manual', driverId: 1 });
+      expect(created.status).toBe(201);
       const id = created.body.id as number;
-      await call('POST', `/orders/${id}/pickup`, 'driver7');
-      await call('POST', `/orders/${id}/start`, 'driver7');
+      await call('POST', `/orders/${id}/pickup`, 'driver1');
+      await call('POST', `/orders/${id}/start`, 'driver1');
       const [row] = await t.ctx.db.select({ code: orders.deliveryCode }).from(orders).where(eq(orders.id, id));
-      const [d] = await t.ctx.db.select({ lastSeq: drivers.lastSeq }).from(drivers).where(eq(drivers.id, 7));
+      const [d] = await t.ctx.db.select({ lastSeq: drivers.lastSeq }).from(drivers).where(eq(drivers.id, 1));
       let seq = d!.lastSeq;
       const batch = () => ({
         positions: Array.from({ length: 20 }, () => ({
@@ -193,9 +195,9 @@ describe('concurrency', () => {
         })),
       });
       const answers = await Promise.all([
-        call('POST', `/orders/${id}/deliver`, 'driver7', { code: row!.code }),
-        call('POST', '/me/positions', 'driver7', batch()),
-        call('POST', '/me/positions', 'driver7', batch()),
+        call('POST', `/orders/${id}/deliver`, 'driver1', { code: row!.code }),
+        call('POST', '/me/positions', 'driver1', batch()),
+        call('POST', '/me/positions', 'driver1', batch()),
       ]);
       expect(answers.map((a) => a.status)).toEqual([200, 200, 200]);
     }
